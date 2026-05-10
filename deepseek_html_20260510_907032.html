@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Sunrise Education 阳光学府 — IGCSE homeschooling centre in Klang, Selangor since 2014. Cambridge syllabus, personalised learning for ages 7-18. Daftar sekarang!">
+    <meta name="keywords" content="IGCSE homeschooling Klang, Cambridge IGCSE Selangor, homeschooling Malaysia, Sunrise Education, 阳光学府, pusat tuisyen IGCSE, pembelajaran berpusatkan pelajar">
+    <meta name="author" content="Sunrise Education">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.sun.edu.my/">
+    <link rel="alternate" hreflang="en" href="https://www.sun.edu.my/en/">
+    <link rel="alternate" hreflang="zh" href="https://www.sun.edu.my/zh/">
+    <link rel="alternate" hreflang="ms" href="https://www.sun.edu.my/ms/">
+    <link rel="alternate" hreflang="x-default" href="https://www.sun.edu.my/">
+    <title>Sunrise Education | IGCSE Homeschooling Klang – Joyful Learning, Global Future</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: #fffaf5;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3 { font-weight: 800; line-height: 1.3; }
+        p { margin-bottom: 1rem; }
+        img { max-width: 100%; height: auto; }
+        .btn {
+            display: inline-block; background: #f58220; color: white; padding: 14px 32px;
+            border-radius: 40px; text-decoration: none; font-weight: 700; letter-spacing: 0.5px;
+            transition: all 0.3s ease; border: none; cursor: pointer; font-size: 1rem;
+            box-shadow: 0 8px 20px rgba(245, 130, 32, 0.3);
+        }
+        .btn:hover { background: #e07318; transform: translateY(-2px); box-shadow: 0 12px 25px rgba(245, 130, 32, 0.4); }
+        .btn-outline {
+            background: transparent; border: 2px solid #f58220; color: #f58220;
+            box-shadow: none;
+        }
+        .btn-outline:hover { background: #f58220; color: white; }
+
+        header {
+            background: white; padding: 15px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .header-inner {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem; font-weight: 800; color: #f58220;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .logo span { color: #444; font-size: 1.2rem; font-weight: 600; }
+        nav { display: flex; align-items: center; gap: 20px; }
+        nav a {
+            text-decoration: none; color: #444; font-weight: 600; padding: 8px 12px;
+            border-radius: 20px; transition: 0.2s;
+        }
+        nav a:hover, nav a.active { background: #fff0e0; color: #f58220; }
+        .lang-switch {
+            display: flex; gap: 5px; margin-left: 15px;
+        }
+        .lang-switch button {
+            background: transparent; border: 1px solid #ddd; padding: 6px 12px;
+            border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .lang-switch button.active-lang {
+            background: #f58220; color: white; border-color: #f58220;
+        }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .hamburger span { width: 25px; height: 3px; background: #f58220; border-radius: 5px; }
+
+        section { padding: 60px 0; }
+        .section-title {
+            font-size: 2.5rem; color: #f58220; margin-bottom: 20px; text-align: center;
+        }
+        .section-subtitle { text-align: center; font-size: 1.2rem; color: #666; margin-bottom: 40px; }
+        .card-container {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px; margin-top: 30px;
+        }
+        .card {
+            background: white; border-radius: 25px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s; text-align: center;
+        }
+        .card:hover { transform: translateY(-8px); }
+        .card h3 { color: #f58220; margin-bottom: 15px; font-size: 1.3rem; }
+        .highlight { color: #f58220; font-weight: 700; }
+
+        .tab-buttons { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 12px 28px; border-radius: 30px; background: #eee; border: none;
+            font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .tab-btn.active { background: #f58220; color: white; }
+        .tab-content { display: none; animation: fadeIn 0.4s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .feature-list {
+            list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px 30px; margin-top: 20px;
+        }
+        .feature-list li {
+            padding-left: 1.8em; position: relative; line-height: 1.5;
+        }
+        .feature-list li::before {
+            content: "✓"; color: #f58220; font-weight: bold;
+            position: absolute; left: 0;
+        }
+
+        .vision-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px; margin-top: 30px;
+        }
+        .vision-item {
+            background: #fff8f0; padding: 12px; border-radius: 15px; font-weight: 600;
+            color: #444; box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            transition: 0.2s;
+        }
+        .vision-item:hover { background: #fde5d0; }
+
+        .admissions-box {
+            background: linear-gradient(135deg, #fff5eb, #ffffff);
+            border-radius: 35px; padding: 50px; box-shadow: 0 20px 40px rgba(245,130,32,0.15);
+            text-align: center; margin-top: 30px;
+        }
+        .steps { display: flex; gap: 30px; justify-content: center; flex-wrap: wrap; margin: 40px 0; }
+        .step { flex: 1; min-width: 180px; }
+        .step-number {
+            width: 50px; height: 50px; background: #f58220; color: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800;
+            margin: 0 auto 15px;
+        }
+
+        footer {
+            background: #2d2d2d; color: #ddd; padding: 40px 0 20px;
+        }
+        footer .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
+        footer h4 { color: #f58220; margin-bottom: 15px; }
+        footer a { color: #ddd; text-decoration: none; }
+        .map-embed { border-radius: 20px; overflow: hidden; margin-top: 20px; }
+
+        .floating-buttons {
+            position: fixed; bottom: 25px; right: 25px; display: flex; flex-direction: column; gap: 15px; z-index: 999;
+        }
+        .floating-buttons a, .floating-buttons button {
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 1.6rem; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: 0.3s; border: none; cursor: pointer;
+        }
+        .wa-float { background: #25D366; }
+        .ai-chat-float { background: #f58220; }
+        .floating-buttons a:hover, .floating-buttons button:hover { transform: scale(1.1); }
+
+        .modal {
+            display: none; position: fixed; bottom: 100px; right: 25px; width: 320px;
+            background: white; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            z-index: 1001; flex-direction: column; overflow: hidden;
+        }
+        .modal.active { display: flex; }
+        .modal-header {
+            background: #f58220; color: white; padding: 15px; font-weight: 700;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .modal-body { padding: 15px; max-height: 250px; overflow-y: auto; font-size: 0.9rem; }
+        .modal-input {
+            display: flex; border-top: 1px solid #eee;
+        }
+        .modal-input input {
+            flex: 1; border: none; padding: 12px; font-size: 0.9rem; outline: none;
+        }
+        .modal-input button {
+            background: #f58220; color: white; border: none; padding: 0 20px; font-weight: 700; cursor: pointer;
+        }
+        .chat-msg { margin-bottom: 10px; }
+        .user-msg { text-align: right; color: #333; } 
+        .bot-msg { background: #f0f0f0; padding: 8px 12px; border-radius: 15px; display: inline-block; }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            nav { display: none; width: 100%; flex-direction: column; margin-top: 15px; }
+            nav.active { display: flex; }
+            .header-inner { flex-wrap: wrap; }
+            .section-title { font-size: 2rem; }
+            .admissions-box { padding: 30px 20px; }
+        }
+    </style>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "name": "Sunrise Education",
+            "alternateName": "阳光学府",
+            "url": "https://www.sun.edu.my",
+            "logo": "https://www.sun.edu.my/logo.png",
+            "description": "IGCSE homeschooling centre in Klang, Selangor since 2014. Cambridge syllabus, student-centred learning.",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "No. 25-2nd Floor, Jalan Mahogani 5/Ks7",
+                "addressLocality": "Klang",
+                "addressRegion": "Selangor",
+                "postalCode": "41200",
+                "addressCountry": "MY"
+            },
+            "telephone": "+6012-4251556",
+            "sameAs": ["https://www.facebook.com/SunriseResourceCentre"]
+        }
+    </script>
+</head>
+<body data-lang="en">
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                🌅 Sunrise Education <span data-i18n="logoSub">阳光学府</span>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav id="navMenu">
+                <a href="#home" data-i18n="navHome">Home</a>
+                <a href="#academic" data-i18n="navAcademic">Academic</a>
+                <a href="#admissions" data-i18n="navAdmissions">Admissions</a>
+                <a href="#vision" data-i18n="navVision">Vision</a>
+                <a href="#about" data-i18n="navAbout">About Us</a>
+                <div class="lang-switch">
+                    <button onclick="setLanguage('en')" id="langEn">EN</button>
+                    <button onclick="setLanguage('zh')" id="langZh">中文</button>
+                    <button onclick="setLanguage('ms')" id="langMs">BM</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="container">
+                <h1 class="section-title" data-i18n="homeHeading">Where Happiness Fuels Learning & Growth</h1>
+                <p class="section-subtitle" data-i18n="homeSub">Sunrise Education — Your trusted IGCSE homeschooling partner since 2014.</p>
+                <div class="card-container" id="homeFeaturesContainer"></div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="#academic" class="btn" data-i18n="btnProgrammes">Explore Programmes</a>
+                    <a href="#admissions" class="btn btn-outline" style="margin-left:15px;" data-i18n="btnVisit">Book a Visit</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="academic">
+            <div class="container">
+                <h2 class="section-title" data-i18n="academicTitle">Cambridge IGCSE – Built for Your Child’s Future</h2>
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="openTab(event, 'tabOverview')" data-i18n="tabOverview">Overview</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tabPrimary')" data-i18n="tabPrimary">Primary (7-11)</button>
+                    <button class="tab-btn" onclick="openTab(event, 'tabSecondary')" data-i18n="tabSecondary">Secondary (12-18)</button>
+                </div>
+                <div id="tabOverview" class="tab-content active">
+                    <p data-i18n="overviewDesc">From primary to secondary, our programme grows with your child. Cambridge IGCSE opens doors to A-Level, foundation, diploma, and top universities.</p>
+                    <div class="card-container">
+                        <div class="card"><h3 data-i18n="overPrimary">🌟 Primary</h3><p data-i18n="overPrimaryDesc">Strong foundations in English, Maths, Science through inquiry and play.</p></div>
+                        <div class="card"><h3 data-i18n="overSecondary">🚀 Secondary</h3><p data-i18n="overSecondaryDesc">In-depth subject mastery, exam preparation, pathways to higher education.</p></div>
+                    </div>
+                </div>
+                <div id="tabPrimary" class="tab-content">
+                    <h3 data-i18n="primaryTitle">Primary – Where Wonder Meets Foundation</h3>
+                    <ul class="feature-list" id="primaryList"></ul>
+                </div>
+                <div id="tabSecondary" class="tab-content">
+                    <h3 data-i18n="secTitle">Secondary – Shaping Tomorrow’s Leaders</h3>
+                    <ul class="feature-list" id="secondaryList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="admissions">
+            <div class="container">
+                <div class="admissions-box">
+                    <h2 class="section-title" data-i18n="admTitle">Give Your Child the Education They Deserve</h2>
+                    <p data-i18n="admSub">Join Sunrise Homeschooling. Personalised. Global. Heart-centred.</p>
+                    <div class="steps">
+                        <div class="step"><div class="step-number">1</div><p data-i18n="step1">Enquire via WhatsApp</p></div>
+                        <div class="step"><div class="step-number">2</div><p data-i18n="step2">Book a family visit & placement chat</p></div>
+                        <div class="step"><div class="step-number">3</div><p data-i18n="step3">Enrol and start the journey</p></div>
+                    </div>
+                    <a href="https://wa.me/60124251556?text=Hi%20Sunrise%20Education%2C%20I%20would%20like%20to%20know%20more%20about%20IGCSE%20homeschooling" class="btn" data-i18n="btnWhatsApp">WhatsApp Us Now</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="vision">
+            <div class="container">
+                <h2 class="section-title" data-i18n="visionTitle">Our Vision</h2>
+                <div class="vision-grid" id="visionContainer"></div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title" data-i18n="aboutTitle">About Sunrise Education</h2>
+                <p id="aboutLongText" data-i18n="aboutLongText">Founded in 2014, Sunrise Education (阳光学府) is a licensed learning centre in Klang dedicated to Cambridge IGCSE homeschooling. We believe in student-centred, joy-driven learning.</p>
+                <div class="card-container">
+                    <div class="card"><strong data-i18n="contactPhone">Phone/WA:</strong> +6 012-425 1556</div>
+                    <div class="card"><strong>Email:</strong> LOVE@sun.edu.my</div>
+                    <div class="card"><strong data-i18n="contactAddress">Address:</strong> No. 25-2nd Floor, Jalan Mahogani 5/Ks7, 41200 Klang, Selangor</div>
+                </div>
+                <div class="map-embed">
+                    <iframe src="https://maps.google.com/maps?q=2.996279,101.445392&hl=en&z=16&output=embed" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div><h4>Sunrise Education</h4><p data-i18n="footerSince">Since 2014 · Klang, Selangor</p></div>
+            <div><h4 data-i18n="footerFollow">Follow Us</h4><a href="https://www.facebook.com/SunriseResourceCentre" target="_blank">Facebook</a></div>
+            <div><h4 data-i18n="footerQuick">Quick Links</h4><a href="#home">Home</a> · <a href="#admissions">Admissions</a></div>
+        </div>
+        <p style="text-align:center; margin-top:20px; font-size:0.85rem;" data-i18n="copyright">© 2025 Sunrise Education. All rights reserved.</p>
+    </footer>
+
+    <div class="floating-buttons">
+        <a href="https://wa.me/60124251556" class="wa-float" target="_blank" title="WhatsApp">💬</a>
+        <button class="ai-chat-float" onclick="toggleChat()" title="AI Assistant">✨</button>
+    </div>
+
+    <div id="chatModal" class="modal">
+        <div class="modal-header">
+            <span>🤖 Sunrise AI</span>
+            <button onclick="toggleChat()" style="background:none;border:none;color:white;font-size:1.2rem;">✕</button>
+        </div>
+        <div class="modal-body" id="chatBody">
+            <div class="chat-msg bot-msg" data-i18n="aiWelcome">Hello! Ask me about our IGCSE programme, admissions, or activities.</div>
+        </div>
+        <div class="modal-input">
+            <input type="text" id="chatInput" placeholder="Type your question...">
+            <button onclick="sendChat()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        const i18n = {
+            en: {
+                logoSub: "阳光学府", navHome: "Home", navAcademic: "Academic", navAdmissions: "Admissions", navVision: "Vision", navAbout: "About Us",
+                homeHeading: "Where Happiness Fuels Learning & Growth",
+                homeSub: "Sunrise Education — Your trusted IGCSE homeschooling partner since 2014.",
+                btnProgrammes: "Explore Programmes", btnVisit: "Book a Visit",
+                academicTitle: "Cambridge IGCSE – Built for Your Child’s Future",
+                tabOverview: "Overview", tabPrimary: "Primary (7-11)", tabSecondary: "Secondary (12-18)",
+                overviewDesc: "From primary to secondary, our programme grows with your child. Cambridge IGCSE opens doors to A-Level, foundation, diploma, and top universities.",
+                overPrimary: "🌟 Primary", overPrimaryDesc: "Strong foundations in English, Maths, Science through inquiry and play.",
+                overSecondary: "🚀 Secondary", overSecondaryDesc: "In-depth subject mastery, exam preparation, pathways to higher education.",
+                primaryTitle: "Primary – Where Wonder Meets Foundation",
+                secTitle: "Secondary – Shaping Tomorrow’s Leaders",
+                admTitle: "Give Your Child the Education They Deserve",
+                admSub: "Join Sunrise Homeschooling. Personalised. Global. Heart-centred.",
+                step1: "Enquire via WhatsApp", step2: "Book a family visit & placement chat", step3: "Enrol and start the journey",
+                btnWhatsApp: "WhatsApp Us Now",
+                visionTitle: "Our Vision",
+                aboutTitle: "About Sunrise Education",
+                aboutLongText: "Founded in 2014, Sunrise Education (阳光学府) emerged from a deep desire to offer a nurturing, family-like homeschooling environment in Klang, Selangor. Over the past decade, we have grown into a vibrant learning community that welcomes students aged 7 to 18. Our mission is to deliver internationally recognised Cambridge IGCSE education while keeping every child’s individuality at the heart of what we do. We believe that academic excellence must walk hand in hand with emotional wellbeing and character development. Our team of dedicated educators designs personalised learning journeys, ensuring each student progresses at their own pace. With flexible English modules, rich co-curricular activities, and regular parent-teacher conferences, we create a transparent and supportive ecosystem. Our alumni have successfully transitioned to A-Level, foundation programmes, and top universities around the world. At Sunrise, we don’t just teach — we inspire curiosity, resilience, and a lifelong love for learning. Welcome to our community.",
+                contactPhone: "Phone/WA:", contactAddress: "Address:",
+                footerSince: "Since 2014 · Klang, Selangor", footerFollow: "Follow Us", footerQuick: "Quick Links",
+                copyright: "© 2025 Sunrise Education. All rights reserved.",
+                aiWelcome: "Hello! Ask me about our IGCSE programme, admissions, or activities.",
+                homeFeatures: [
+                    { icon: "🌍", title: "Globally Recognised", desc: "IGCSE accepted in over 140 countries worldwide." },
+                    { icon: "🧑‍🎓", title: "Student-Centred", desc: "Personalised, ability-based learning at its core." },
+                    { icon: "🎉", title: "Joyful Activities", desc: "Rich co-curricular for ages 7–18." },
+                    { icon: "📚", title: "Personalised Journey", desc: "Tailored pathways to match every child's pace." },
+                    { icon: "🗣️", title: "Flexible English", desc: "Modules to build bilingual confidence fast." },
+                    { icon: "🧠", title: "Holistic Wellbeing", desc: "Focus on mental and physical growth." },
+                    { icon: "👨‍👩‍👧", title: "Family Partnership", desc: "Two parent-teacher conferences yearly." },
+                    { icon: "🎓", title: "University Pathway", desc: "A-Level, Foundation, Diploma routes." },
+                    { icon: "🏫", title: "Licensed Centre", desc: "Registered learning centre since 2014." },
+                    { icon: "💡", title: "Future-Ready", desc: "Skills for a changing world." }
+                ],
+                primaryPoints: [
+                    "Thematic, hands-on learning to spark curiosity.",
+                    "Ability-based grouping for personalised progress.",
+                    "Flexible English module building bilingual confidence.",
+                    "Weekly 'Wonder Time' exploring arts, coding, and nature.",
+                    "Regular wellbeing check-ins for mind and body.",
+                    "Small class sizes ensuring individual attention.",
+                    "Inquiry-based Maths and Science experiments.",
+                    "Phonics and reading programme to foster a love for books.",
+                    "Character education through stories and role-play.",
+                    "Outdoor learning and nature walks in a safe environment.",
+                    "Parent engagement workshops twice a year.",
+                    "Portfolio-based assessment celebrating growth.",
+                    "Introduction to basic coding and digital literacy.",
+                    "Creative arts, drama, and music sessions.",
+                    "Physical movement and mindfulness activities.",
+                    "Storytelling and public speaking from an early age.",
+                    "Nutrition and healthy habits awareness.",
+                    "Project-based learning showcases each term.",
+                    "Growth mindset and resilience training.",
+                    "A warm, family-like classroom atmosphere."
+                ],
+                secondaryPoints: [
+                    "In-depth subject mastery aligned with IGCSE syllabi.",
+                    "Exam readiness workshops and mock tests.",
+                    "Stream advisory matching strengths and career goals.",
+                    "Intensive academic writing and research skills.",
+                    "Critical thinking and debate clubs.",
+                    "Leadership programmes and student council.",
+                    "Community service and charity projects.",
+                    "STEM clubs: robotics, coding, science fairs.",
+                    "Global Perspectives and Model United Nations.",
+                    "Time management and study skills coaching.",
+                    "Personalised university and career counselling.",
+                    "Visits to top universities and industry talks.",
+                    "Internship and work shadowing opportunities.",
+                    "Capstone research project in Year 11.",
+                    "Mental health support and stress management.",
+                    "Peer mentoring and collaborative learning.",
+                    "Extensive co-curricular: sports, arts, music.",
+                    "IGCSE subject choices: Sciences, Humanities, Arts.",
+                    "Pathway bridging to A-Level, Foundation, Diploma.",
+                    "Celebration of achievements at graduation showcase."
+                ],
+                visionPoints: [
+                    "Every child is a unique learner.",
+                    "Education should ignite curiosity, not just deliver content.",
+                    "Learning is a joyful journey, not a race.",
+                    "We see potential, not problems.",
+                    "Mistakes are stepping stones to mastery.",
+                    "Academic excellence goes hand in hand with character.",
+                    "A safe environment nurtures brave minds.",
+                    "We equip students for a global future.",
+                    "Holistic growth: mind, body, and spirit.",
+                    "Parent-teacher partnership is key.",
+                    "Small steps every day lead to big dreams.",
+                    "We celebrate questions as much as answers.",
+                    "Resilience is as important as knowledge.",
+                    "Diversity enriches our community.",
+                    "Every voice matters in our classroom.",
+                    "Creativity unlocks infinite possibilities.",
+                    "Wellbeing is the foundation of achievement.",
+                    "We prepare children for life, not just exams.",
+                    "Kindness is a core curriculum.",
+                    "Learning from failure builds true confidence.",
+                    "Technology serves humanity, not the other way.",
+                    "Nature is a classroom without walls.",
+                    "Reading opens doors to worlds unknown.",
+                    "Collaboration over competition.",
+                    "Empathy drives meaningful action.",
+                    "Self-discipline leads to freedom.",
+                    "Every ending is a new beginning.",
+                    "We nurture leaders, not followers.",
+                    "Passion fuels perseverance.",
+                    "Home and school united, children thrive.",
+                    "Play is the highest form of research.",
+                    "Respect begins with listening.",
+                    "We measure growth, not just grades.",
+                    "Adventures in learning last a lifetime.",
+                    "Healthy body, focused mind.",
+                    "Language bridges cultures.",
+                    "Challenges are opportunities in disguise.",
+                    "Quiet reflection deepens understanding.",
+                    "A smile can change a day.",
+                    "Integrity is our compass.",
+                    "Dreams need wings and roots.",
+                    "Our differences are our strengths.",
+                    "Time in nature restores the soul.",
+                    "Feedback is a gift of growth.",
+                    "Every child can shine.",
+                    "The world is our textbook.",
+                    "Courage starts with trying.",
+                    "Together, we build tomorrow."
+                ]
+            },
+            zh: {
+                logoSub: "阳光学府", navHome: "首页", navAcademic: "学术课程", navAdmissions: "招生报名", navVision: "愿景", navAbout: "关于我们",
+                homeHeading: "快乐，是学习与成长最好的养分",
+                homeSub: "阳光学府 Sunrise Education — 自2014年起，值得您信赖的 IGCSE 在家教育伙伴。",
+                btnProgrammes: "了解课程", btnVisit: "预约参观",
+                academicTitle: "剑桥 IGCSE — 为孩子未来而设",
+                tabOverview: "总览", tabPrimary: "小学 (7-11)", tabSecondary: "中学 (12-18)",
+                overviewDesc: "从小学到中学，课程随孩子成长而深化。剑桥 IGCSE 打通进入A-Level、基础课程及世界顶尖大学之路。",
+                overPrimary: "🌟 小学", overPrimaryDesc: "在探究与快乐中奠定英语、数学和科学基础。",
+                overSecondary: "🚀 中学", overSecondaryDesc: "深度掌握学科、备考训练，衔接高等教育。",
+                primaryTitle: "小学部 — 好奇心，从这里打下根基",
+                secTitle: "中学部 — 培育明日的领航者",
+                admTitle: "给孩子一份不将就的教育",
+                admSub: "加入阳光学府 Homeschooling。个性化、国际化、以心为本。",
+                step1: "通过 WhatsApp 咨询", step2: "预约家庭参观与分班面谈", step3: "完成报名，开启旅程",
+                btnWhatsApp: "立即WhatsApp咨询",
+                visionTitle: "我们的愿景",
+                aboutTitle: "关于阳光学府",
+                aboutLongText: "阳光学府创办于2014年，源自于在雪兰莪巴生打造一所充满关怀、如家庭般的在家教育中心的深切愿望。经过十余年的耕耘，我们已发展成为一个充满活力的学习社区，迎接7至18岁的学生。我们的使命是提供国际认可的剑桥IGCSE教育，并将每个孩子的独特性置于教学核心。我们坚信学术卓越必须与情感健康及品格发展并重。我们的专业教育团队为每位学生设计个性化学习旅程，确保他们按自己的步调进步。通过灵活的英语模块、丰富的课外活动以及每年两次的家长教师会议，我们营造出一个透明、支持的家校共育生态。我们的校友已成功升入A-Level、基础课程和全球知名大学。在阳光学府，我们不仅传授知识，更激发好奇心、韧性以及终身热爱学习的热情。欢迎加入我们的大家庭。",
+                contactPhone: "电话/WhatsApp:", contactAddress: "地址:",
+                footerSince: "自2014年 · 雪兰莪巴生", footerFollow: "关注我们", footerQuick: "快速链接",
+                copyright: "© 2025 阳光学府. 版权所有。",
+                aiWelcome: "您好！您可以问我关于IGCSE课程、招生或活动的问题。",
+                homeFeatures: [
+                    { icon: "🌍", title: "全球认可", desc: "IGCSE资格受140余国认可" },
+                    { icon: "🧑‍🎓", title: "以学生为中心", desc: "按能力分班的个性化学习" },
+                    { icon: "🎉", title: "快乐活动", desc: "7-18岁丰富的课外拓展" },
+                    { icon: "📚", title: "个人化旅程", desc: "量身定制的学习步调" },
+                    { icon: "🗣️", title: "灵活英语模块", desc: "快速建立双语自信" },
+                    { icon: "🧠", title: "全人关怀", desc: "关注心理与身体成长" },
+                    { icon: "👨‍👩‍👧", title: "家校合作", desc: "每年两次家长教师会议" },
+                    { icon: "🎓", title: "大学衔接", desc: "A-Level、基础及文凭课程" },
+                    { icon: "🏫", title: "受认证中心", desc: "自2014年注册学习中心" },
+                    { icon: "💡", title: "面向未来", desc: "培养应对变化世界的技能" }
+                ],
+                primaryPoints: [
+                    "主题式动手学习，激发好奇心",
+                    "按能力分组，个性化进度",
+                    "灵活英语模块，建立双语自信",
+                    "每周「好奇时光」：艺术、编程、自然探索",
+                    "定期身心健康检查",
+                    "小班制，关注每个孩子",
+                    "探究式数学与科学实验",
+                    "自然拼读与阅读计划，培养阅读兴趣",
+                    "通过故事与角色扮演进行品格教育",
+                    "安全环境下的户外学习与自然漫步",
+                    "每年两次家长参与工作坊",
+                    "以学习档案评估成长",
+                    "基础编程与数字素养启蒙",
+                    "创意艺术、戏剧与音乐课",
+                    "体能运动与正念活动",
+                    "从小培养讲故事和演讲能力",
+                    "营养与健康习惯意识",
+                    "每学期项目式学习展示",
+                    "成长型思维与韧性训练",
+                    "温馨如家的课堂氛围"
+                ],
+                secondaryPoints: [
+                    "IGCSE各学科深度掌握",
+                    "备考工作坊与模拟考试",
+                    "根据优势与职业目标进行选科指导",
+                    "强化学术写作与研究技能",
+                    "批判性思维与辩论社团",
+                    "领袖计划与学生自治会",
+                    "社区服务与慈善项目",
+                    "STEM社团：机器人、编程、科学展",
+                    "全球视野与模拟联合国",
+                    "时间管理与学习技巧辅导",
+                    "个性化大学与职业咨询",
+                    "顶尖大学参访与行业讲座",
+                    "实习与职场体验机会",
+                    "11年级毕业专题研究",
+                    "心理健康支持与压力管理",
+                    "同伴辅导与合作学习",
+                    "丰富的课外活动：体育、艺术、音乐",
+                    "IGCSE科目选择：科学、人文、艺术",
+                    "衔接A-Level、基础课程、文凭课程",
+                    "毕业成果展庆祝成就"
+                ],
+                visionPoints: [
+                    "每个孩子都是独特的学习者",
+                    "教育应点燃好奇心，而非只灌输内容",
+                    "学习是快乐旅程，不是竞赛",
+                    "我们看见潜能，而非问题",
+                    "错误是通往精通的阶梯",
+                    "学术卓越与品格同行",
+                    "安全的环境培养勇敢的心灵",
+                    "我们为全球化未来装备学生",
+                    "全人成长：心智、身体与精神",
+                    "家校合作是关键",
+                    "每天一小步，成就大梦想",
+                    "我们庆祝问题如同庆祝答案",
+                    "韧性同知识一样重要",
+                    "多元丰富我们的社区",
+                    "教室里每个声音都重要",
+                    "创意开启无限可能",
+                    "身心健康是成就的基石",
+                    "我们为孩子的生活而教，不只为考试",
+                    "善良是核心课程",
+                    "从失败中学习建立真正自信",
+                    "科技服务人类，而非相反",
+                    "大自然是无墙的教室",
+                    "阅读打开通往未知世界的大门",
+                    "合作重于竞争",
+                    "同理心驱动有意义的行动",
+                    "自律通往自由",
+                    "每个终点都是新起点",
+                    "我们培育领导者，而非跟随者",
+                    "热情推动毅力",
+                    "家校同心，孩子茁壮",
+                    "玩耍是最高形式的研究",
+                    "尊重从聆听开始",
+                    "我们衡量成长，不只看分数",
+                    "学习中的冒险终生难忘",
+                    "健康身体，专注头脑",
+                    "语言沟通文化",
+                    "挑战是伪装的机会",
+                    "静思加深理解",
+                    "一个微笑可改变一天",
+                    "正直是我们的指南针",
+                    "梦想需要翅膀与根",
+                    "差异即优势",
+                    "亲近自然，恢复心灵",
+                    "反馈是成长的礼物",
+                    "每个孩子都能闪耀",
+                    "世界是我们的课本",
+                    "勇气始于尝试",
+                    "同心协力，共建明天"
+                ]
+            },
+            ms: {
+                logoSub: "阳光学府", navHome: "Utama", navAcademic: "Akademik", navAdmissions: "Kemasukan", navVision: "Visi", navAbout: "Tentang Kami",
+                homeHeading: "Kebahagiaan Memacu Pembelajaran & Pertumbuhan",
+                homeSub: "Sunrise Education — Rakan homeschooling IGCSE anda sejak 2014.",
+                btnProgrammes: "Terokai Program", btnVisit: "Tempah Lawatan",
+                academicTitle: "Cambridge IGCSE – Dibina untuk Masa Depan Anak Anda",
+                tabOverview: "Gambaran", tabPrimary: "Rendah (7-11)", tabSecondary: "Menengah (12-18)",
+                overviewDesc: "Dari rendah ke menengah, program kami berkembang bersama anak. Cambridge IGCSE membuka laluan ke A-Level, asasi, diploma dan universiti terkemuka.",
+                overPrimary: "🌟 Rendah", overPrimaryDesc: "Asas kukuh BI, Matematik, Sains melalui inkuiri dan bermain.",
+                overSecondary: "🚀 Menengah", overSecondaryDesc: "Penguasaan subjek mendalam, persediaan peperiksaan, laluan ke pengajian tinggi.",
+                primaryTitle: "Rendah – Tempat Misteri Bertemu Asas",
+                secTitle: "Menengah – Membentuk Pemimpin Masa Depan",
+                admTitle: "Berikan Anak Anda Pendidikan Tanpa Kompromi",
+                admSub: "Sertai Sunrise Homeschooling. Diperibadikan. Global. Berpusatkan Hati.",
+                step1: "Tanya melalui WhatsApp", step2: "Tempah lawatan keluarga & sesi penempatan", step3: "Daftar dan mulakan perjalanan",
+                btnWhatsApp: "WhatsApp Sekarang",
+                visionTitle: "Visi Kami",
+                aboutTitle: "Tentang Sunrise Education",
+                aboutLongText: "Diasaskan pada 2014, Sunrise Education (阳光学府) lahir daripada hasrat mendalam untuk menyediakan persekitaran homeschooling yang mesra dan kekeluargaan di Klang, Selangor. Sepanjang lebih sedekad, kami telah berkembang menjadi komuniti pembelajaran dinamik yang mengalu-alukan pelajar berumur 7 hingga 18 tahun. Misi kami adalah menyampaikan pendidikan Cambridge IGCSE yang diiktiraf antarabangsa sambil mengekalkan keunikan setiap anak sebagai teras. Kami percaya kecemerlangan akademik mesti seiring dengan kesejahteraan emosi dan pembinaan sahsiah. Pasukan pendidik berdedikasi kami mereka bentuk perjalanan pembelajaran peribadi, memastikan setiap pelajar maju mengikut rentak sendiri. Dengan modul Bahasa Inggeris fleksibel, aktiviti kokurikulum yang kaya, dan persidangan ibu bapa-guru berkala, kami mewujudkan ekosistem telus dan menyokong. Alumni kami telah berjaya melanjutkan ke A-Level, program asasi dan universiti terkemuka dunia. Di Sunrise, kami bukan sekadar mengajar — kami menyemai rasa ingin tahu, daya tahan, dan cinta belajar sepanjang hayat. Selamat datang ke komuniti kami.",
+                contactPhone: "Telefon/WA:", contactAddress: "Alamat:",
+                footerSince: "Sejak 2014 · Klang, Selangor", footerFollow: "Ikuti Kami", footerQuick: "Pautan Pantas",
+                copyright: "© 2025 Sunrise Education. Hak cipta terpelihara.",
+                aiWelcome: "Hai! Tanya saya tentang program IGCSE, kemasukan, atau aktiviti kami.",
+                homeFeatures: [
+                    { icon: "🌍", title: "Diiktiraf Global", desc: "IGCSE diterima di 140+ negara." },
+                    { icon: "🧑‍🎓", title: "Berpusatkan Pelajar", desc: "Pembelajaran diperibadikan ikut kemampuan." },
+                    { icon: "🎉", title: "Aktiviti Menyeronokkan", desc: "Kokurikulum kaya untuk umur 7–18." },
+                    { icon: "📚", title: "Perjalanan Peribadi", desc: "Laluan disesuaikan rentak anak." },
+                    { icon: "🗣️", title: "BI Fleksibel", desc: "Modul bina keyakinan dwibahasa." },
+                    { icon: "🧠", title: "Kesejahteraan Holistik", desc: "Tumpuan perkembangan mental & fizikal." },
+                    { icon: "👨‍👩‍👧", title: "Kerjasama Keluarga", desc: "Dua persidangan ibu bapa-guru setahun." },
+                    { icon: "🎓", title: "Laluan Universiti", desc: "A-Level, Asasi, Diploma." },
+                    { icon: "🏫", title: "Pusat Berlesen", desc: "Pusat pembelajaran berdaftar sejak 2014." },
+                    { icon: "💡", title: "Sedia Masa Depan", desc: "Kemahiran untuk dunia yang berubah." }
+                ],
+                primaryPoints: [
+                    "Pembelajaran bertema, hands-on mencetus rasa ingin tahu.",
+                    "Kumpulan mengikut kemampuan untuk kemajuan peribadi.",
+                    "Modul BI fleksibel membina keyakinan dwibahasa.",
+                    "'Waktu Keterujaan' mingguan: seni, pengekodan, alam.",
+                    "Pemeriksaan kesejahteraan minda dan tubuh berkala.",
+                    "Saiz kelas kecil, perhatian individu.",
+                    "Eksperimen Matematik & Sains inkuiri.",
+                    "Program fonik & bacaan memupuk minat membaca.",
+                    "Pendidikan sahsiah melalui cerita dan main peranan.",
+                    "Pembelajaran luar & jelajah alam dalam persekitaran selamat.",
+                    "Bengkel penglibatan ibu bapa dua kali setahun.",
+                    "Penilaian berasaskan portfolio meraikan pertumbuhan.",
+                    "Pendedahan asas pengekodan & literasi digital.",
+                    "Sesi seni kreatif, drama & muzik.",
+                    "Aktiviti pergerakan fizikal & kesedaran minda.",
+                    "Bercerita & pengucapan awam dari usia awal.",
+                    "Kesedaran pemakanan & tabiat sihat.",
+                    "Pameran pembelajaran berasaskan projek setiap penggal.",
+                    "Pemikiran berkembang & latihan daya tahan.",
+                    "Suasana kelas mesra seperti keluarga."
+                ],
+                secondaryPoints: [
+                    "Penguasaan subjek mendalam selaras sukatan IGCSE.",
+                    "Bengkel persediaan peperiksaan & ujian simulasi.",
+                    "Bimbingan aliran mengikut kekuatan & matlamat kerjaya.",
+                    "Kemahiran penulisan akademik & penyelidikan intensif.",
+                    "Kelab pemikiran kritis & debat.",
+                    "Program kepimpinan & majlis pelajar.",
+                    "Khidmat komuniti & projek amal.",
+                    "Kelab STEM: robotik, pengekodan, pameran sains.",
+                    "Perspektif Global & Model United Nations.",
+                    "Bimbingan pengurusan masa & kemahiran belajar.",
+                    "Kaunseling universiti & kerjaya peribadi.",
+                    "Lawatan universiti terkemuka & ceramah industri.",
+                    "Peluang latihan amali & penempatan kerja.",
+                    "Projek penyelidikan batu penjuru Tahun 11.",
+                    "Sokongan kesihatan mental & pengurusan tekanan.",
+                    "Mentor rakan sebaya & pembelajaran kolaboratif.",
+                    "Kokurikulum meluas: sukan, seni, muzik.",
+                    "Pilihan subjek IGCSE: Sains, Kemanusiaan, Seni.",
+                    "Laluan penghubung ke A-Level, Asasi, Diploma.",
+                    "Pameran graduasi meraikan pencapaian."
+                ],
+                visionPoints: [
+                    "Setiap anak adalah pembelajar unik.",
+                    "Pendidikan harus menyalakan rasa ingin tahu.",
+                    "Pembelajaran adalah perjalanan riang, bukan perlumbaan.",
+                    "Kami melihat potensi, bukan masalah.",
+                    "Kesilapan adalah batu loncatan ke penguasaan.",
+                    "Kecemerlangan akademik seiring dengan sahsiah.",
+                    "Persekitaran selamat memupuk minda berani.",
+                    "Kami lengkapkan pelajar untuk masa depan global.",
+                    "Pertumbuhan holistik: minda, tubuh, semangat.",
+                    "Kerjasama ibu bapa-guru adalah kunci.",
+                    "Langkah kecil setiap hari menuju impian besar.",
+                    "Kami raikan soalan sama seperti jawapan.",
+                    "Daya tahan sepenting pengetahuan.",
+                    "Kepelbagaian memperkaya komuniti.",
+                    "Setiap suara penting di kelas kami.",
+                    "Kreativiti membuka kemungkinan tanpa batas.",
+                    "Kesejahteraan adalah asas pencapaian.",
+                    "Kami sediakan anak untuk hidup, bukan sekadar peperiksaan.",
+                    "Kebaikan hati adalah kurikulum teras.",
+                    "Belajar dari kegagalan membina keyakinan sejati.",
+                    "Teknologi melayani manusia, bukan sebaliknya.",
+                    "Alam semula jadi adalah bilik darjah tanpa dinding.",
+                    "Membaca membuka pintu ke dunia tidak dikenali.",
+                    "Kolaborasi mengatasi persaingan.",
+                    "Empati mendorong tindakan bermakna.",
+                    "Disiplin diri membawa kebebasan.",
+                    "Setiap pengakhiran adalah permulaan baharu.",
+                    "Kami pupuk pemimpin, bukan pengikut.",
+                    "Semangat membakar ketekunan.",
+                    "Rumah dan sekolah bersatu, anak cemerlang.",
+                    "Bermain adalah bentuk penyelidikan tertinggi.",
+                    "Hormat bermula dengan mendengar.",
+                    "Kami ukur pertumbuhan, bukan sekadar gred.",
+                    "Pengembaraan dalam pembelajaran kekal sepanjang hayat.",
+                    "Tubuh sihat, minda fokus.",
+                    "Bahasa merapatkan budaya.",
+                    "Cabaran adalah peluang tersembunyi.",
+                    "Renungan tenang mendalami kefahaman.",
+                    "Senyuman boleh mengubah hari.",
+                    "Integriti adalah kompas kami.",
+                    "Impian perlu sayap dan akar.",
+                    "Perbezaan adalah kekuatan kami.",
+                    "Masa di alam semula jadi memulihkan jiwa.",
+                    "Maklum balas adalah hadiah pertumbuhan.",
+                    "Setiap anak boleh bersinar.",
+                    "Dunia adalah buku teks kami.",
+                    "Keberanian bermula dengan mencuba.",
+                    "Bersama, kita bina hari esok."
+                ]
+            }
+        };
+
+        let currentLang = 'en';
+
+        function renderDynamicContent(lang) {
+            const d = i18n[lang];
+            // Home features
+            const hfContainer = document.getElementById('homeFeaturesContainer');
+            if (hfContainer) {
+                hfContainer.innerHTML = d.homeFeatures.map(f => `
+                    <div class="card">
+                        <h3>${f.icon} ${f.title}</h3>
+                        <p>${f.desc}</p>
+                    </div>
+                `).join('');
+            }
+            // Primary list
+            const pl = document.getElementById('primaryList');
+            if (pl) {
+                pl.innerHTML = d.primaryPoints.map(p => `<li>${p}</li>`).join('');
+            }
+            // Secondary list
+            const sl = document.getElementById('secondaryList');
+            if (sl) {
+                sl.innerHTML = d.secondaryPoints.map(p => `<li>${p}</li>`).join('');
+            }
+            // Vision grid
+            const vc = document.getElementById('visionContainer');
+            if (vc) {
+                vc.innerHTML = d.visionPoints.map(v => `<div class="vision-item">${v}</div>`).join('');
+            }
+            // About long text
+            const aboutEl = document.querySelector('[data-i18n="aboutLongText"]');
+            if (aboutEl) {
+                aboutEl.textContent = d.aboutLongText;
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.body.setAttribute('data-lang', lang);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key] !== undefined && typeof i18n[lang][key] === 'string') {
+                    el.textContent = i18n[lang][key];
+                }
+            });
+            document.querySelectorAll('.lang-switch button').forEach(btn => btn.classList.remove('active-lang'));
+            const btnId = 'lang'+lang.charAt(0).toUpperCase()+lang.slice(1);
+            const activeBtn = document.getElementById(btnId);
+            if (activeBtn) activeBtn.classList.add('active-lang');
+            document.getElementById('chatInput').placeholder = lang === 'en' ? 'Type your question...' : (lang === 'zh' ? '输入您的问题...' : 'Taip soalan anda...');
+            renderDynamicContent(lang);
+        }
+
+        function openTab(evt, tabId) {
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        function toggleChat() {
+            document.getElementById('chatModal').classList.toggle('active');
+        }
+
+        function sendChat() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if(!msg) return;
+            const chatBody = document.getElementById('chatBody');
+            chatBody.innerHTML += `<div class="chat-msg user-msg">${msg}</div>`;
+            let reply = '';
+            const q = msg.toLowerCase();
+            if(q.includes('admission') || q.includes('daftar') || q.includes('报名')) {
+                reply = currentLang==='zh'? '请通过WhatsApp联系我们预约参观。': (currentLang==='ms'? 'Sila hubungi kami melalui WhatsApp untuk tempah lawatan.': 'Please contact us via WhatsApp to book a visit.');
+            } else if(q.includes('igcse') || q.includes('cambridge')) {
+                reply = currentLang==='zh'? '我们采用剑桥IGCSE课程，适合7-18岁。': (currentLang==='ms'? 'Kami guna sukatan Cambridge IGCSE untuk umur 7-18.': 'We follow the Cambridge IGCSE syllabus for ages 7-18.');
+            } else {
+                reply = currentLang==='zh'? '感谢您的询问，我们的顾问会尽快回复。': (currentLang==='ms'? 'Terima kasih, kaunselor kami akan balas segera.': 'Thanks! Our counsellor will get back to you soon.');
+            }
+            chatBody.innerHTML += `<div class="chat-msg bot-msg">${reply}</div>`;
+            chatBody.scrollTop = chatBody.scrollHeight;
+            input.value = '';
+        }
+
+        document.getElementById('hamburger').addEventListener('click', function(){
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('en');
+            document.querySelectorAll('#navMenu a[href^="#"]').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('navMenu').classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
